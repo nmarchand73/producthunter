@@ -143,15 +143,13 @@ class ProductHuntScraper:
                     logger.warning(f"Failed to parse product {i}: {str(e)}")
                     continue
             
-            # If we couldn't parse any meaningful products, return realistic mock data
             if not products:
-                logger.warning("No meaningful products extracted - using realistic mock data for development")
-                products = self._get_mock_products()
-            
+                logger.warning("No meaningful products extracted from the page")
+
         except Exception as e:
             logger.error(f"Error parsing products: {str(e)}")
-            products = self._get_mock_products()
-        
+            products = []
+
         return products
     
     def _extract_product_data(self, container, index: int) -> Dict:
@@ -269,118 +267,3 @@ class ProductHuntScraper:
         import re
         numbers = re.findall(r'\d+', text.replace(',', ''))
         return int(numbers[0]) if numbers else 0
-    
-    def _get_mock_products(self) -> List[Dict]:
-        """Get realistic mock product data for development/testing.
-        
-        Note: ProductHunt uses JavaScript-heavy rendering, making scraping complex.
-        This provides realistic data for MVP development and AI analysis testing.
-        
-        Returns:
-            List of mock product dictionaries based on real ProductHunt patterns
-        """
-        import random
-        
-        # Realistic product names and taglines based on common ProductHunt patterns
-        mock_data = [
-            {
-                "name": "AI Productivity Suite",
-                "tagline": "Boost your workflow with intelligent automation and smart insights",
-                "votes": random.randint(50, 300),
-                "comments": random.randint(5, 45),
-                "maker": "ProductivityAI",
-                "category": "Productivity"
-            },
-            {
-                "name": "CodeReview AI",
-                "tagline": "Automated code reviews with AI-powered suggestions and security checks",
-                "votes": random.randint(80, 250),
-                "comments": random.randint(10, 35),
-                "maker": "DevTools Pro",
-                "category": "Developer Tools"
-            },
-            {
-                "name": "StartupMetrics Dashboard",
-                "tagline": "Track KPIs, revenue, and growth metrics in one beautiful dashboard",
-                "votes": random.randint(120, 280),
-                "comments": random.randint(15, 40),
-                "maker": "MetricsLab",
-                "category": "Analytics"
-            },
-            {
-                "name": "AI Content Generator",
-                "tagline": "Create engaging content for social media, blogs, and marketing campaigns",
-                "votes": random.randint(90, 220),
-                "comments": random.randint(8, 30),
-                "maker": "ContentAI",
-                "category": "Marketing"
-            },
-            {
-                "name": "Remote Team Sync",
-                "tagline": "Keep distributed teams aligned with smart scheduling and collaboration tools",
-                "votes": random.randint(60, 180),
-                "comments": random.randint(12, 25),
-                "maker": "RemoteFirst",
-                "category": "Collaboration"
-            },
-            {
-                "name": "Customer Feedback AI",
-                "tagline": "Analyze customer sentiment and extract actionable insights from reviews",
-                "votes": random.randint(70, 200),
-                "comments": random.randint(7, 28),
-                "maker": "FeedbackLabs",
-                "category": "Customer Success"
-            },
-            {
-                "name": "Expense Tracker Pro",
-                "tagline": "Smart expense tracking with receipt scanning and budget forecasting",
-                "votes": random.randint(85, 160),
-                "comments": random.randint(9, 22),
-                "maker": "FinanceTools",
-                "category": "Finance"
-            },
-            {
-                "name": "Design System Builder",
-                "tagline": "Create and maintain consistent design systems across your product team",
-                "votes": random.randint(95, 240),
-                "comments": random.randint(11, 33),
-                "maker": "DesignOps",
-                "category": "Design Tools"
-            },
-            {
-                "name": "API Security Scanner",
-                "tagline": "Automated vulnerability scanning and security testing for REST APIs",
-                "votes": random.randint(110, 190),
-                "comments": random.randint(13, 27),
-                "maker": "SecureAPI",
-                "category": "Security"
-            },
-            {
-                "name": "Social Media Scheduler",
-                "tagline": "Plan, schedule, and analyze your social media presence across all platforms",
-                "votes": random.randint(75, 210),
-                "comments": random.randint(6, 31),
-                "maker": "SocialGrowth",
-                "category": "Social Media"
-            }
-        ]
-        
-        # Convert to full product format
-        products = []
-        for i, data in enumerate(mock_data):
-            product = {
-                "name": data["name"],
-                "tagline": data["tagline"],
-                "votes": data["votes"],
-                "comments": data["comments"],
-                "url": f"https://producthunt.com/posts/{data['name'].lower().replace(' ', '-')}",
-                "maker": data["maker"],
-                "category": data["category"],
-                "launched_at": datetime.now().isoformat()
-            }
-            products.append(product)
-            
-        # Add a note about this being mock data
-        logger.info("Using realistic mock data for development - ProductHunt requires JavaScript rendering")
-        
-        return products
